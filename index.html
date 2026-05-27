@@ -25,6 +25,11 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- link to the font Awesome icons-->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
 
     <!-- CSS File -->
     <link rel="stylesheet" href="styles.css" />
@@ -36,7 +41,8 @@
       <div class="container">
         <a href="#" class="logo">ODHIAMBO MAXWEL</a>
         <ul class="nav-links">
-          <li><a href="#Home">Home</a></li>
+          <li class="active"><a href="#Home">Home</a></li>
+          <!-- 👈 add class="active" here -->
           <li><a href="#About">About</a></li>
           <li><a href="#Skills">Skills</a></li>
           <li><a href="#Projects">Projects</a></li>
@@ -45,6 +51,35 @@
         </ul>
       </div>
     </nav>
+    <main class="main-section">
+      <!-- Your main content goes here -->
+      <div class="container" id="Home">
+        <span class="welcome-message">Hi,i'm</span>
+        <span class="name">Odhiambo</span>
+        <span class="second-name"> Maxwel </span>
+        <h1 class="profession">
+          <span class="profession-text-one">Front-End Developer</span>
+          <span class="dot">•</span>
+          <span class="profession-text-two">Graphic Designer</span>
+        </h1>
+        <p class="description">
+          Creating beautiful digital experiences through code and design
+        </p>
+      </div>
+      <!-- link to the social media account-->
+      <!-- ✅ CORRECT - use anchor tags for social media links -->
+      <div class="social-media">
+        <a href="https://github.com/Maxwel12744" target="_blank">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/ODHIAMBO MAXWEL" target="_blank">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://twitter.com/yourprofile" target="_blank">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </div>
+    </main>
 
     <!-- JavaScript File -->
     <script src="script.js"></script>

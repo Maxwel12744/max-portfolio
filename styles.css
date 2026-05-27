@@ -1,78 +1,359 @@
-/* ===== RESET ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* =============================================
+   RESET & BASE STYLES
+   - Removes default browser styles (margins, padding)
+     that differ between Chrome, Firefox, Safari etc.
+   - Ensures every element behaves predictably
+============================================= */
+*,
+*::before,
+*::after {
+  margin: 0; /* Remove default spacing outside elements */
+  padding: 0; /* Remove default spacing inside elements */
+  box-sizing: border-box; /* Makes width/height include padding & border,
+                             so elements don't accidentally overflow */
+}
+
+html {
+  scroll-behavior: smooth; /* When clicking nav links (e.g. #About),
+                               the page scrolls smoothly instead of jumping */
 }
 
 body {
-  font-family: "Poppins", sans-serif;
-  background-color: #0a0f1e;
+  font-family:
+    "Poppins", sans-serif; /* Use the Google Font we loaded in HTML.
+                                          'sans-serif' is the fallback if Poppins fails */
+
+  background: radial-gradient(
+    ellipse at 60% 40%,
+    #1a1a4e 0%,
+    #0d0d2b 40%,
+    #0a0a1a 100%
+  );
+  /* radial-gradient = a circular/elliptical color blend
+     - "ellipse at 60% 40%" = the center of the glow is slightly right & up
+     - #1a1a4e = deep navy blue (bright center)
+     - #0d0d2b = darker navy (middle)
+     - #0a0a1a = almost black (edges)
+     This creates the dark cosmic glow effect */
+
+  min-height: 100vh; /* vh = viewport height. 100vh = full screen height.
+                        "min-height" means it can grow taller if content is long */
+  color: #fff; /* Default text color = white for the whole page */
+  overflow-x: hidden; /* Prevent horizontal scrollbar if anything accidentally
+                         goes slightly outside the screen width */
 }
 
-/* ===== NAVBAR ===== */
-.navbar {
-  background-color: #0a0f1e;
-  padding: 15px 0;
-  position: fixed;
-  width: 100%;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-}
-
-/* ===== CONTAINER ===== */
+/* =============================================
+   CONTAINER
+   - A centered wrapper used inside sections
+     to keep content from stretching too wide
+============================================= */
 .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 30px;
+  max-width: 1200px; /* Content will never be wider than 1200px */
+  margin: 0 auto; /* "auto" left & right margin = centers the container */
+  padding: 0 2rem; /* 2rem (~32px) space on left & right sides
+                        so content doesn't touch the screen edge */
 }
 
-/* ===== LOGO ===== */
+/* =============================================
+   NAVBAR
+   - The navigation bar fixed at the top
+============================================= */
+.navbar {
+  position: fixed; /* Stays at the top even when user scrolls down */
+  top: 0; /* Stick to the very top of the screen */
+  left: 0; /* Start from the left edge */
+  width: 100%; /* Stretch across the full screen width */
+  z-index: 1000; /* Layering: 1000 means it appears ON TOP of all other content
+                      Higher number = closer to the viewer */
+  padding: 1rem 2rem; /* 1rem top/bottom, 2rem left/right inner spacing */
+  background: transparent; /* No background color — see-through navbar */
+}
+
+.navbar .container {
+  display: flex; /* Flexbox: puts logo and nav-links side by side */
+  align-items: center; /* Vertically center both items */
+  justify-content: space-between; /* Push logo to left, nav-links to right */
+}
+
+/* The "Portfolio" / name logo on the left */
 .logo {
-  font-size: 40px;
-  font-weight: 900;
-  text-decoration: none;
-  /* Gradient color from cyan to purple */
-  background: linear-gradient(to right, #00e5ff, #a855f7);
+  font-size: 1.1rem;
+  font-weight: 700; /* Bold */
+  color: #a78bfa; /* Fallback color (purple) if gradient fails */
+  text-decoration: none; /* Remove underline from the <a> tag */
+  letter-spacing: 0.05em; /* Slight spacing between letters */
+
+  /* Gradient text effect */
+  background: linear-gradient(90deg, #a78bfa, #38bdf8);
+  /* linear-gradient = straight-line color blend
+     90deg = left to right
+     #a78bfa = purple → #38bdf8 = cyan */
+
+  -webkit-background-clip: text; /* Clip the background to the text shape (Chrome/Safari) */
+  -webkit-text-fill-color: transparent; /* Make text fill transparent so gradient shows through */
+  background-clip: text; /* Standard version of the same property */
+}
+
+/* The list of nav links (Home, About, Skills...) */
+.nav-links {
+  display: flex; /* Place all links in a horizontal row */
+  list-style: none; /* Remove the bullet points from <ul> */
+  gap: 0.25rem; /* Small gap between each link */
+  align-items: center; /* Vertically center all links */
+}
+
+/* Each individual link */
+.nav-links li a {
+  text-decoration: none; /* No underline */
+  color: #cbd5e1; /* Light grey-blue text */
+  font-size: 0.95rem;
+  font-weight: 400; /* Normal weight */
+  padding: 0.45rem 1.1rem; /* Space inside the link (top/bottom, left/right) */
+  border-radius: 8px; /* Rounded corners on the hover background */
+  transition:
+    background 0.2s,
+    color 0.2s; /* Smooth animation when hovering */
+}
+
+/* When mouse hovers over a link */
+.nav-links li a:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.08
+  ); /* Subtle white-transparent background appears */
+  color: #fff; /* Text turns fully white */
+}
+
+/* The ACTIVE link (currently on Home page) — first item gets a highlighted style */
+.nav-links li:first-child a {
+  background: rgba(255, 255, 255, 0.12); /* Slightly more visible background */
+  color: #fff;
+  font-weight: 600; /* Semi-bold to stand out */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Subtle white border around it */
+}
+
+/* =============================================
+   MAIN SECTION (Hero Section)
+   - The big central area with name and title
+============================================= */
+.main-section {
+  min-height: 100vh; /* Takes up the full screen height */
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack children vertically (top to bottom) */
+  align-items: center; /* Center children horizontally */
+  justify-content: center; /* Center children vertically */
+  text-align: center; /* Center all text */
+  padding-top: 5rem; /* Push content down so it clears the fixed navbar */
+  padding-bottom: 3rem;
+}
+
+/* The container inside main-section also stacks items vertically */
+.main-section .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =============================================
+   WELCOME MESSAGE ("Hi, I'm")
+============================================= */
+.welcome-message {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #38bdf8; /* Cyan/sky blue color */
+  letter-spacing: 0.1em; /* Spaced-out letters */
+  text-transform: uppercase; /* Force text to ALL CAPS regardless of HTML */
+  margin-bottom: 0.5rem; /* Space below before the name */
+  display: block; /* <span> is normally inline; block makes it sit on its own line */
+}
+
+/* =============================================
+   NAME ("ODHIAMBO" and "MAXWEL")
+   - Both .name and .second-name share the same
+     gradient text effect, displayed side by side
+============================================= */
+.name {
+  display: inline; /* Stay on the same line as .second-name */
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  /* clamp(min, preferred, max):
+     - minimum: 3.5rem (never smaller than this)
+     - preferred: 10vw (10% of screen width — scales with screen size)
+     - maximum: 7rem (never bigger than this)
+     This makes the text responsive automatically! */
+
+  font-weight: 1000; /* Extra bold */
+  letter-spacing: -0.02em; /* Slightly tighter letters (looks better on big text) */
+  line-height: 1; /* No extra space above/below the text */
+
+  /* Gradient text — white → lavender → cyan → light blue */
+  background: linear-gradient(
+    135deg,
+    #e0e7ff 0%,
+    #a5b4fc 30%,
+    #38bdf8 70%,
+    #e0f2fe 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ===== NAV LINKS LIST ===== */
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
+.second-name {
+  display: inline; /* Sits right next to .name on the same line */
+  font-size: clamp(3.5rem, 10vw, 7rem); /* Same responsive size as .name */
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+
+  /* Same gradient as .name for consistency */
+  background: linear-gradient(
+    135deg,
+    #e0e7ff 0%,
+    #a5b4fc 30%,
+    #38bdf8 70%,
+    #e0f2fe 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  margin-bottom: 1.5rem; /* Space below the full name before the profession line */
 }
 
-/* ===== NAV LINKS - EACH ITEM ===== */
-.nav-links li a {
-  text-decoration: none;
-  color: #ffffff;
-  font-family: "Poppins", sans-serif;
-  font-size: 16px;
+/* =============================================
+   PROFESSION LINE
+   ("Front-End Developer • Graphic Designer")
+============================================= */
+.profession {
+  font-size: clamp(1rem, 2.5vw, 1.4rem); /* Responsive font size */
   font-weight: 400;
-  padding: 8px 20px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  margin: 1.2rem 0 1rem; /* Space above and below */
+  display: flex; /* Put the two texts and dot side by side */
+  align-items: center; /* Vertically align them */
+  gap: 0.75rem; /* Space between each item */
+  flex-wrap: wrap; /* On small screens, allow wrapping to next line */
+  justify-content: center;
 }
 
-/* ===== NAV LINKS - HOVER EFFECT ===== */
-.nav-links li a:hover {
-  color: #00e5ff;
+.profession-text-one {
+  color: #c084fc; /* Purple/violet — for "Front-End Developer" */
+  font-weight: 500;
 }
 
-/* ===== NAV LINKS - ACTIVE ===== */
-.nav-links li a.active {
-  background-color: #1a2035;
-  color: #00e5ff;
-  border-radius: 8px;
-  padding: 8px 20px;
+.dot {
+  color: #38bdf8; /* Cyan — the "•" separator dot */
+  font-size: 1.2rem;
+}
+
+.profession-text-two {
+  color: #38bdf8; /* Cyan — for "Graphic Designer" */
+  font-weight: 500;
+}
+
+/* =============================================
+   DESCRIPTION PARAGRAPH
+   ("Creating beautiful digital experiences...")
+============================================= */
+.description {
+  font-size: 1rem;
+  color: #94a3b8; /* Muted grey-blue — less prominent than the name */
+  font-weight: 300; /* Light/thin font weight */
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem; /* Space before the social icons */
+  max-width: 500px; /* Stop line from stretching too wide on big screens */
+  line-height: 1.6; /* Comfortable reading line spacing */
+}
+
+/* =============================================
+   SOCIAL MEDIA ICONS (GitHub, LinkedIn, Email)
+============================================= */
+.social-media {
+  display: flex; /* Place icons in a row */
+  align-items: center;
+  justify-content: center;
+  gap: 1rem; /* Space between each icon circle */
+  margin-top: 1rem;
+}
+
+/* Each icon link is a circular button */
+.social-media a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; /* Fixed circle size */
+  height: 48px;
+  border-radius: 50%; /* 50% = perfect circle */
+  background: rgba(255, 255, 255, 0.08); /* Dark semi-transparent background */
+  border: 1px solid rgba(255, 255, 255, 0.12); /* Faint white border */
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    border-color 0.25s;
+  /* Smooth animation on hover for background, movement, and border color */
+  text-decoration: none;
+}
+
+/* When hovering over an icon */
+.social-media a:hover {
+  background: rgba(255, 255, 255, 0.18); /* Brighter background */
+  border-color: rgba(56, 189, 248, 0.5); /* Cyan border glow */
+  transform: translateY(-3px); /* Lifts the icon up 3px — subtle "pop" effect */
+}
+
+/* The actual icon image inside each circle */
+.social-media a img {
+  width: 22px;
+  height: 22px;
+  filter: invert(1) brightness(2);
+  /* filter: invert(1) = flips dark icons to white
+     brightness(2) = makes them brighter/more visible on dark background */
+  object-fit: contain; /* Keep icon proportions, don't stretch */
+}
+
+/* =============================================
+   RESPONSIVE DESIGN
+   - @media rules change styles based on screen size
+   - max-width: 768px targets tablets and phones
+============================================= */
+@media (max-width: 768px) {
+  /* Stack the logo and nav-links vertically on small screens */
+  .navbar .container {
+    flex-direction: column; /* Change from row → column layout */
+    gap: 1rem; /* Space between logo and links */
+  }
+
+  /* Wrap nav links onto multiple lines if needed */
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+
+  /* Make the name smaller on small screens */
+  .name,
+  .second-name {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+    /* Smaller min (2.5rem) and max (5rem) than desktop */
+  }
+
+  /* Stack profession items vertically instead of side by side */
+  .profession {
+    font-size: 1rem;
+    flex-direction: column; /* Stack vertically */
+    gap: 0.3rem;
+  }
+}
+/* Add class="active" to the current page's <li> in your HTML */
+.nav-links li.active a {
+  background: rgba(255, 255, 255, 0.12);
+  color: #38bdf8; /* cyan text when active */
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.social-media a i {
+  font-size: 1.2rem; /* icon size */
+  color: #fff; /* white icons */
 }
