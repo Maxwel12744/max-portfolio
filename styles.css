@@ -184,7 +184,7 @@ body {
      - maximum: 7rem (never bigger than this)
      This makes the text responsive automatically! */
 
-  font-weight: 1000; /* Extra bold */
+  font-weight: 500; /* Extra bold */
   letter-spacing: -0.02em; /* Slightly tighter letters (looks better on big text) */
   line-height: 1; /* No extra space above/below the text */
 
@@ -356,4 +356,392 @@ body {
 .social-media a i {
   font-size: 1.2rem; /* icon size */
   color: #fff; /* white icons */
+}
+/* =============================================
+   BUTTON WRAPPER
+   - The div that wraps the button
+   - Centers it and adds space above
+============================================= */
+.button {
+  margin-top: 2rem; /* Push button down, away from the description text */
+  display: flex; /* Flexbox so we can center the button inside */
+  justify-content: center; /* Center the button horizontally */
+}
+
+/* =============================================
+   THE MAIN BUTTON STYLES
+   - Base appearance of the button
+   - Transparent background with cyan border
+============================================= */
+.view-projects-btn {
+  position: relative; /* Required so the ::before sliding fill stays
+                           inside the button boundaries */
+  padding: 0.85rem 2.2rem; /* Space inside button — top/bottom, left/right */
+  font-family:
+    "Poppins", sans-serif; /* Match the rest of your portfolio font */
+  font-size: 1rem;
+  font-weight: 500; /* Medium weight — not too thin, not too bold */
+  color: #fff; /* White text by default */
+  background: transparent; /* No fill — see-through background */
+  border: 2px solid #38bdf8; /* Cyan border around the button */
+  border-radius: 8px; /* Slightly rounded corners */
+  cursor: pointer; /* Shows hand cursor when hovering — tells user it's clickable */
+  letter-spacing: 0.05em; /* Slight spacing between letters */
+  overflow: hidden; /* IMPORTANT — clips the sliding fill so it doesn't
+                           spill outside the button edges */
+  transition: color 0.3s ease; /* Smoothly animate text color change on hover */
+  z-index: 1; /* Sit above the ::before sliding fill layer */
+}
+
+/* =============================================
+   THE SLIDING FILL (::before pseudo-element)
+   - This is an invisible layer behind the button text
+   - It slides in from the LEFT on hover
+   - Creates the "fill" animation effect
+============================================= */
+.view-projects-btn::before {
+  content: ""; /* Required for pseudo-elements — even if empty */
+  position: absolute; /* Position it inside the button (relative parent) */
+  top: 0; /* Start from the top of the button */
+  left: -100%; /* START position: completely hidden to the LEFT
+                           (-100% = fully off-screen to the left) */
+  width: 100%; /* Same width as the button */
+  height: 100%; /* Same height as the button */
+  background: #38bdf8; /* Cyan fill color — same as the border */
+  transition: left 0.3s ease; /* Smoothly slide the left position on hover */
+  z-index: -1; /* Sit BEHIND the button text (z-index lower than button's 1) */
+}
+
+/* =============================================
+   HOVER STATE — SLIDING FILL MOVES IN
+   - When mouse hovers, the ::before moves from
+     left: -100% → left: 0 (fully visible)
+============================================= */
+.view-projects-btn:hover::before {
+  left: 0; /* END position: slides in to fully cover the button */
+}
+
+/* =============================================
+   HOVER STATE — TEXT COLOR CHANGES
+   - When the cyan fill covers the button,
+     white text becomes hard to read
+   - So we flip the text to dark color
+============================================= */
+.view-projects-btn:hover {
+  color: #0a0a1a; /* Dark text on hover so it's readable on the cyan background */
+}
+
+/* =============================================
+   RIPPLE ANIMATION KEYFRAME
+   - Defines how the ripple circle grows and fades
+     when the button is clicked
+   - "from" state is set in JavaScript (scale: 0)
+   - "to" state is defined here
+============================================= */
+@keyframes ripple-effect {
+  to {
+    transform: scale(2.5); /* Grow the circle to 2.5x its original size */
+    opacity: 0; /* Fade it out as it grows */
+  }
+} /* =============================================
+   ABOUT SECTION WRAPPER
+   - Full screen height section
+   - Centers everything vertically and horizontally
+============================================= */
+.about-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* Heading on top, content row below */
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem; /* Top clears fixed navbar */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   "About Me" HEADING
+   - Full width, centered at the top
+============================================= */
+.about-section h2 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  color: #ffffff; /* "About" = white */
+  text-align: center;
+  margin-bottom: 3.5rem; /* Space before the content row */
+  line-height: 1.2;
+  width: 100%; /* Make sure heading spans full width */
+}
+
+/* "Me" word — cyan to purple gradient */
+.about-section h2 .name {
+  background: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* =============================================
+   CONTENT ROW
+   - Image on the LEFT, paragraph on the RIGHT
+   - Both sides are the SAME HEIGHT
+   - gap creates the space between them
+============================================= */
+.about-content-row {
+  display: flex; /* Side by side layout */
+  flex-direction: row; /* Image LEFT → Text RIGHT */
+  align-items: stretch; /* BOTH sides stretch to the same height */
+  gap: 4rem; /* Space between image and text */
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* =============================================
+   PERSONAL IMAGE — LEFT SIDE
+   - Fixed width, stretches to match text height
+   - Rounded corners like in the image
+============================================= */
+.personal-image {
+  width: 380px; /* Fixed width */
+  min-width: 380px; /* Prevent it from shrinking */
+  height: auto; /* Height auto = grows to match the paragraph height */
+  min-height: 480px; /* Minimum height so it's never too short */
+  object-fit: cover; /* Crop photo to fill the box without stretching */
+  object-position: center top; /* Focus the crop on the face/top of the photo */
+  border-radius: 20px; /* Rounded corners */
+  display: block;
+  order: 1; /* order: 1 = appears FIRST (LEFT side) */
+}
+
+/* =============================================
+   PARAGRAPH — RIGHT SIDE
+   - Takes up remaining space next to the image
+   - Line height matches the visual height of the image
+============================================= */
+.about-content-row p {
+  order: 2; /* order: 2 = appears SECOND (RIGHT side) */
+  flex: 1; /* Take up ALL remaining space after the image */
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #e2e8f0; /* Soft off-white — easier to read than pure white */
+  line-height: 2.15; /* Tall line height so text block matches image height */
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically center the text within the same height as image */
+}
+
+/* =============================================
+   COLORED SPANS IN PARAGRAPH
+   - "Front-End Developer" = cyan
+   - "Graphic Designer"    = purple
+============================================= */
+.profession-text-two {
+  color: #38bdf8; /* Cyan */
+  font-weight: 600;
+}
+
+.profession-text-one {
+  color: #a78bfa; /* Purple */
+  font-weight: 600;
+}
+
+/* =============================================
+   RESPONSIVE — TABLETS AND PHONES (max 768px)
+   - Stack image ON TOP of text
+   - Both centered
+============================================= */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 5rem 1.5rem 3rem;
+  }
+
+  .about-content-row {
+    flex-direction: column; /* Stack vertically — image on top, text below */
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* On mobile image goes back to top (reset order) */
+  .personal-image {
+    order: 1; /* Image still first (top) */
+    width: 100%;
+    min-width: unset; /* Remove the fixed min-width */
+    max-width: 340px;
+    height: 380px; /* Fixed height on mobile */
+    min-height: unset; /* Remove min-height on mobile */
+  }
+
+  .about-content-row p {
+    order: 2; /* Text below image on mobile */
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.9; /* Slightly tighter on mobile */
+    justify-content: flex-start;
+  }
+
+  .about-section h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    margin-bottom: 2rem;
+  }
+} /* =============================================
+   SKILLS SECTION WRAPPER
+   - Full screen height, centered layout
+   - Same structure as your other sections
+============================================= */
+.skills-section {
+  min-height: 100vh; /* Full screen height */
+  display: flex;
+  flex-direction: column; /* Heading → subtext → cards stacked vertically */
+  align-items: center; /* Center everything horizontally */
+  justify-content: center; /* Center everything vertically */
+  padding: 6rem 2rem 5rem; /* Top clears fixed navbar */
+  max-width: 1200px;
+  margin: 0 auto; /* Center the section on the page */
+}
+
+/* =============================================
+   SUBTITLE UNDER HEADING
+   - Small muted text below the main heading
+============================================= */
+.skills-subtext {
+  font-size: 1rem;
+  color: #64748b; /* Muted grey — low contrast, supporting role */
+  margin-bottom: 3.5rem; /* Space before the cards */
+  text-align: center;
+}
+/* ================================================
+   SKILLS SECTION — CSS
+   Matches the screenshot exactly.
+   Uses only the class/id names from the HTML.
+   ================================================ */
+
+/* ── 1. SECTION WRAPPER ─────────────────────────
+   Dark navy background, centered content,
+   generous vertical padding                       */
+.skills-section {
+  background-color: #0d1117; /* deep navy — matches page background */
+  padding: 80px 60px; /* top/bottom space around the whole section */
+  text-align: center; /* center heading and cards */
+  font-family: "Segoe UI", system-ui, sans-serif; /* clean sans-serif */
+}
+
+/* ── 2. SECTION HEADING ──────────────────────────
+   Large, bold white text                          */
+.skills-heading {
+  font-size: 2.8rem; /* large display size */
+  font-weight: 800; /* extra-bold */
+  color: #ffffff; /* white for "Skills &" */
+  margin-bottom: 48px; /* space between heading and cards */
+  letter-spacing: -0.5px;
+}
+
+/* ── 3. "Expertise" GRADIENT HIGHLIGHT ──────────
+   The word "Expertise" gets a cyan → purple
+   left-to-right gradient text fill               */
+.skills-highlight {
+  /* Gradient: cyan on the left, purple on the right */
+  background: linear-gradient(90deg, #22d3ee 0%, #a855f7 100%);
+  -webkit-background-clip: text; /* clip gradient to text shape */
+  -webkit-text-fill-color: transparent; /* make fill transparent so gradient shows */
+  background-clip: text;
+}
+
+/* ── 4. CARDS ROW ────────────────────────────────
+   Two cards side by side, equal width,
+   with a gap between them                         */
+.skills-cards-row {
+  display: flex; /* horizontal row */
+  gap: 24px; /* space between the two cards */
+  justify-content: center; /* center the pair horizontally */
+  flex-wrap: wrap; /* stack on small screens */
+  max-width: 960px; /* cap total row width */
+  margin: 0 auto; /* center the row itself */
+}
+
+/* ── 5. INDIVIDUAL SKILL CARD ────────────────────
+   Dark card with rounded corners and
+   a subtle border, left-aligned content           */
+.skill-card {
+  background-color: #161b27; /* slightly lighter navy than page bg */
+  border: 1px solid #1e2538; /* faint border visible on dark bg */
+  border-radius: 20px; /* rounded corners matching screenshot */
+  padding: 36px 32px; /* inner breathing room */
+  flex: 1; /* both cards share equal width */
+  min-width: 280px; /* don't get too narrow before wrapping */
+  max-width: 440px; /* cap individual card width */
+  text-align: left; /* content is left-aligned inside card */
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease; /* hover effect */
+}
+
+/* Subtle lift on hover */
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: #2d3554;
+}
+
+/* ── 6. ICON BOX (shared styles) ─────────────────
+   Square pill shape, holds the icon symbol        */
+.skill-card-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px; /* rounded square — matches screenshot */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem; /* size of text/entity icon */
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px; /* space between icon and title */
+}
+
+/* ── 7. WEB DEV ICON — cyan gradient ─────────────
+   </> symbol on a cyan-to-blue gradient bg        */
+.web-icon {
+  background: linear-gradient(135deg, #22d3ee 0%, #2563eb 100%);
+  font-family: "Courier New", monospace; /* monospace for code brackets */
+  font-size: 1.1rem;
+  letter-spacing: -1px;
+}
+
+/* ── 8. GRAPHIC DESIGN ICON — pink-purple gradient */
+.design-icon {
+  background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+}
+
+/* ── 9. CARD TITLE ───────────────────────────────
+   Bold white heading inside each card             */
+.skill-card-title {
+  font-size: 1.25rem; /* slightly larger than body */
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px 0; /* tight space before description */
+}
+
+/* ── 10. CARD DESCRIPTION ────────────────────────
+   Muted light-grey body text                      */
+.skill-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #94a3b8; /* soft slate-grey — readable on dark bg */
+  margin: 0;
+}
+
+/* ── 11. RESPONSIVE — stack cards on mobile ──────
+   Below 640 px, cards go full-width and stack     */
+@media (max-width: 640px) {
+  .skills-section {
+    padding: 60px 24px;
+  }
+
+  .skills-heading {
+    font-size: 2rem;
+  }
+
+  .skill-card {
+    max-width: 100%;
+  }
 }
